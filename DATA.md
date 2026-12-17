@@ -1,0 +1,43 @@
+# 文件、字段和使用范围
+
+## 授权范围
+
+仓库根目录的 [Apache License 2.0](LICENSE) 仅覆盖带有相应 SPDX 标记的 [复算脚本](reproduce.py)、[制图脚本](plots.py) 和 [测试代码](tests/test_reproduce.py)。
+
+逐试次预测、逐人统计、汇总表、图形和说明文档作为本次研究的复核材料公开，不随代码授予 Apache-2.0 许可。公开包允许下载并在本地核对所报告的统计结果。本发布没有另行授予研究材料的再分发或商业使用许可。原始 EEG、数据集说明和上游模型权重均不在包中。原始数据的使用条件由各自发布者规定。
+
+引用结果时请注明本仓库版本及对应数据来源。两个原始数据集可从[清华大学脑机接口研究组](https://bci.med.tsinghua.edu.cn/download.html)获取。
+
+- Wang et al. [A Benchmark Dataset for SSVEP-Based Brain–Computer Interfaces](https://doi.org/10.1109/TNSRE.2016.2627556)
+- Liu et al. [BETA: A Large Benchmark Database Toward SSVEP-BCI Application](https://doi.org/10.3389/fnins.2020.00627)
+
+## 预测记录
+
+[data/predictions.csv.gz](data/predictions.csv.gz) 是带标题行的 gzip 压缩 CSV。每一行表示一个模型在一个校准集合下对一条物理试次的判决。所有区组号和目标号从 1 开始。目标号遵循各数据集自身的原始类别顺序。
+
+| 字段 | 定义 |
+|---|---|
+| `dataset` | `wang` 或 `beta` |
+| `participant` | 本次发布重新随机编号的被试代号，W001–W035 或 B001–B070 |
+| `channels` | 封存模型的记录通道数，3 或 9 |
+| `calibration_blocks` | 按升序用加号连接的完整校准区组，如 `1+3` |
+| `query_block` | 测试区组，必须在校准集合之外 |
+| `target` | 原始目标号，1–40 |
+| `prediction` | 融合后的预测目标号，1–40 |
+
+被试代号在同一队列的两套模型和三个校准预算间保持一致，以便做配对分析。未附原始编号映射、个人资料、时间戳或脑电波形。重编号用于减少可识别信息，不能保证与其他公开预测交叉比对时完全无法关联。请勿尝试识别参与者。
+
+公开记录按队列、重编号、通道数、校准块数、校准组合字典序、测试块和目标号排列。文件只含最终类别。前六个字段共同确定一条判决。若要定位原始物理试次，键为被试所属队列、被试代号、测试区组和目标号。
+
+## 输出文件
+
+| 文件 | 行数 | 内容 |
+|---|---:|---|
+| [participants.csv](results/participants.csv) | 630 | 每人、每套模型、每档预算的正确数、总判决数、准确率、每次选择信息量和三种 ITR |
+| [two_blocks.csv](results/two_blocks.csv) | 4 | 两块校准主结果 |
+| [summary.csv](results/summary.csv) | 12 | 两队列、两套模型及三档预算的完整统计 |
+| [paired_changes.csv](results/paired_changes.csv) | 8 | 第二块和第三块对每组的增量，含提高、持平和下降的人数 |
+
+`blocks` 为校准区组数，`calibration_trials` 为每人的校准试次数。`decisions` 统计区组轮换下的全部判决。`accuracy_pct` 为百分数，`accuracy_change_pp` 为百分点差。带 `sd_` 前缀的列是被试间样本标准差。ITR 的单位为 bits/min，字段名末尾的毫秒数表示一次选择的总时间。`mean_itr_` 和 `itr_from_mean_acc_` 的含义见[计时与汇总](docs/protocol.md)。表内保留六位小数，统计使用未舍入的分子和分母。
+
+[主结果图](figures/two_blocks.svg) 展示两块校准的三种名义 ITR，[校准曲线](figures/calibration.svg) 展示准确率随预算的变化。仓库文件的 SHA-256 摘要见 [SHA256SUMS](SHA256SUMS)。
