@@ -2,7 +2,7 @@
 
 ## 授权范围
 
-仓库根目录的 [Apache License 2.0](LICENSE) 仅覆盖带有相应 SPDX 标记的 [复算脚本](reproduce.py)、[制图脚本](plots.py) 和 [测试代码](tests/test_reproduce.py)。
+仓库根目录的 [Apache License 2.0](LICENSE) 仅覆盖带有相应 SPDX 标记的 [复算脚本](reproduce.py)、[制图脚本](plots.py)、[共享统计函数](study.py)、[对照复算代码](comparison/replay.py)、[对照制图代码](comparison/figure.py)和[测试代码](tests/)。
 
 逐试次预测、逐人统计、汇总表、图形和说明文档作为本次研究的复核材料公开，不随代码授予 Apache-2.0 许可。公开包允许下载并在本地核对所报告的统计结果。本发布没有另行授予研究材料的再分发或商业使用许可。原始 EEG、数据集说明和上游模型权重均不在包中。原始数据的使用条件由各自发布者规定。
 
@@ -11,7 +11,13 @@
 - Wang et al. [A Benchmark Dataset for SSVEP-Based Brain–Computer Interfaces](https://doi.org/10.1109/TNSRE.2016.2627556)
 - Liu et al. [BETA: A Large Benchmark Database Toward SSVEP-BCI Application](https://doi.org/10.3389/fnins.2020.00627)
 
-## 预测记录
+## v1.1.0 增加的 DSTCNet 对照
+
+[对照实验目录](comparison/README.md)沿用本文的授权边界。代码授权仅覆盖本仓库新写的带 SPDX 标记的 Python 代码。上游网络实现、数据和权重不在包中。引用对照请同时注明 [DSTCNet 原论文](https://doi.org/10.1016/j.bspc.2026.111115) 与本仓库采用的统一评估设置。
+
+[新增预测](comparison/dstcnet.csv.gz)采用下表的 7 个字段。它只包含两块校准，通道数可取 3、9、11。封存模型文件中的 3、9 导分别与其逐行对齐，11 导只作为附加参考。被试代号与 v1.0.0 一致。[折号表](comparison/folds.csv)中的 fold 取 0 至 4，记录目标人所属折。相邻的数据集、代号和折号信息只用于核验条件和分组。对照统计输出见[结果索引](comparison/README.md)。
+
+## 封存模型的预测记录
 
 [data/predictions.csv.gz](data/predictions.csv.gz) 是带标题行的 gzip 压缩 CSV。每一行表示一个模型在一个校准集合下对一条物理试次的判决。所有区组号和目标号从 1 开始。目标号遵循各数据集自身的原始类别顺序。
 
@@ -29,7 +35,7 @@
 
 公开记录按队列、重编号、通道数、校准块数、校准组合字典序、测试块和目标号排列。文件只含最终类别。前六个字段共同确定一条判决。若要定位原始物理试次，键为被试所属队列、被试代号、测试区组和目标号。
 
-## 输出文件
+## 封存模型的输出文件
 
 | 文件 | 行数 | 内容 |
 |---|---:|---|

@@ -4,38 +4,15 @@ import argparse
 import csv
 import gzip
 import hashlib
-import io
-import math
 import statistics
 from collections import defaultdict
 from itertools import combinations
-from pathlib import Path
 
 from plots import make_figures
 
-ROOT = Path(__file__).resolve().parent
-LOG = ROOT / "data/predictions.csv.gz"
-SHA256 = "9bcf8b5740f449bc88637109dbb0843d9613041468ad1ae445eb3f5dddc1727a"
-COHORTS = {"wang": ("W", 35, 6), "beta": ("B", 70, 4)}
-TIMES = (500, 1000, 1050)
-HEADER = ["dataset", "participant", "channels", "calibration_blocks",
-          "query_block", "target", "prediction"]
-LABELS = tuple(str(i) for i in range(1, 41))
-
-
-def bits_per_selection(p):
-    """40 equiprobable targets with uniform errors among 39 other targets."""
-    if not 0 <= p <= 1:
-        raise ValueError("Accuracy must be a probability")
-    if p <= 1 / 40:
-        return 0.0
-    if p == 1:
-        return math.log2(40)
-    return math.log2(40) + p * math.log2(p) + (1 - p) * math.log2((1 - p) / 39)
-
-
-def itr(p, period_ms):
-    return bits_per_selection(p) * 60000 / period_ms
+from study import (ROOT, LOG, SHA256, COHORTS, TIMES, HEADER, LABELS,
+                   as_csv, bits_per_selection, itr)
+from comparison.replay import build_comparison
 
 
 def count_person(rows, dataset, pid, channels, k, blocks):
@@ -126,15 +103,6 @@ def paired_changes(people):
                     **{f"change_itr_{t}ms": statistics.mean(v) for t, v in zip(TIMES, rates)}))
     return changes
 
-def as_csv(rows):
-    buffer = io.StringIO()
-    writer = csv.DictWriter(buffer, fieldnames=list(rows[0]), lineterminator="\n")
-    writer.writeheader()
-    for r in rows:
-        writer.writerow({k: f"{v:.6f}" if isinstance(v, float) else v for k, v in r.items()})
-    return buffer.getvalue()
-
-
 def build():
     people = read_decisions(LOG)
     summary = summarize(people)
@@ -161,8 +129,12 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="Regenerate the published CSVs and SVGs")
     mode.add_argument("--check", action="store_true", help="Verify the published outputs (default)")
+    parser.add_argument("--comparison-only", action="store_true",
+                        help="Rebuild only the two-block DSTCNet comparison")
     args = parser.parse_args()
-    for name, content in build().items():
+    files = {} if args.comparison_only else build()
+    files.update(build_comparison())
+    for name, content in files.items():
         path = ROOT / name
         if args.write:
             path.parent.mkdir(exist_ok=True)
