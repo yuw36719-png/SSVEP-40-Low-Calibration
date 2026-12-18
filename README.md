@@ -1,100 +1,128 @@
 # 40 目标 SSVEP 少校准解码
 
-**每个目标校准两次，用 0.50 秒的脑电做 40 分类有多准？** 我们在 Wang Benchmark 和标准 BETA 上保留所有 40 类，每人用 80 条个人校准记录。在相同电极、来源被试划分和测试试次上，仓库封存模型的平均准确率比本次适配的 DSTCNet 高 **20.60 至 21.58 个百分点**。
+**每个目标只校准两次，用 0.50 秒脑电区分 40 个目标，封存模型与 DSTCNet 的表现如何？** 在 Wang、BETA 和 FBCCA-DW 上，封存模型在同位置三导和九导的六组比较中都取得了更高的平均准确率。新增的 FBCCA-DW 外部评测中，三导平均提高 **24.88 个百分点**，九导提高 **33.56 个百分点**。
 
-[下载 v1.1.0 复算包](https://github.com/yuw36719-png/SSVEP-40-Low-Calibration/releases/tag/v1.1.0) · [训练设置与统计方法](comparison/README.md) · [配对统计表](comparison/results/paired.csv) · [数据与许可](DATA.md)
+[下载 v1.2.0 复算包](https://github.com/yuw36719-png/SSVEP-40-Low-Calibration/releases/tag/v1.2.0) · [训练设置与统计方法](comparison/README.md) · [FBCCA-DW 数据处理](docs/fbdw.md) · [数据与许可](DATA.md)
 
-## 同位置三导和九导对照
+## 三套数据的同位置对照
 
-Wang 共 35 人，BETA 共 70 人。每块覆盖全部 40 个目标。两种方法使用完全相同的两块校准组合和剩余测试区组。表中 ITR 单位为 bits/min，先按被试计算再取平均。列名标出单次选择的**总时间**，在 0.50 秒判别窗外分别加 0、0.50 或 0.55 秒。
+每人用两个完整区组校准，共 80 条，剩余区组测试。主分析遍历所有两块组合。每个数据集内两种方法使用相同的电极、来源被试、个人校准和查询试次。Wang 和标准 BETA 沿用历史五折，FBCCA-DW 按被试逐人留一，两种模型都在新队列内重新训练。结果均为本项目的离线评测。
 
-| 数据集 | 通道 | 方法 | 准确率 | ITR · 0.50 s | ITR · 1.00 s | ITR · 1.05 s |
+| 数据集 | 导数 | 方法 | 准确率 | 纯解码 ITR | ITR（+0.50 s） | ITR（+0.55 s） |
 |---|---:|---|---:|---:|---:|---:|
-| Wang | 3 | 封存模型 | **73.71%** | 385.28 | **192.64** | 183.47 |
+| Wang · 35 人 | 3 | 封存模型 | **73.71%** | 385.28 | **192.64** | 183.47 |
 | Wang | 3 | DSTCNet | 52.17% | 229.31 | 114.65 | 109.19 |
 | Wang | 9 | 封存模型 | **88.16%** | 512.23 | **256.12** | 243.92 |
 | Wang | 9 | DSTCNet | 67.15% | 332.88 | 166.44 | 158.52 |
-| BETA | 3 | 封存模型 | **65.31%** | 322.88 | **161.44** | 153.75 |
+| BETA · 70 人 | 3 | 封存模型 | **65.31%** | 322.88 | **161.44** | 153.75 |
 | BETA | 3 | DSTCNet | 44.71% | 182.04 | 91.02 | 86.68 |
 | BETA | 9 | 封存模型 | **78.29%** | 423.51 | **211.76** | 201.67 |
 | BETA | 9 | DSTCNet | 56.71% | 259.02 | 129.51 | 123.34 |
+| FBCCA-DW · 14 人 | 3 | 封存模型 | **58.17%** | 272.30 | **136.15** | 129.67 |
+| FBCCA-DW | 3 | DSTCNet | 33.29% | 115.79 | 57.89 | 55.14 |
+| FBCCA-DW | 9 | 封存模型 | **71.86%** | 368.92 | **184.46** | 175.67 |
+| FBCCA-DW | 9 | DSTCNet | 38.30% | 141.30 | 70.65 | 67.29 |
 
-![相同三导和九导的两块校准结果。左图为平均准确率，右图为逐人差值均值与配对 95% 区间](figures/dstcnet.svg)
+ITR 单位为 bits/min，先逐人计算再等权平均。三列的单次选择总时间依次为 0.50、1.00、1.05 秒。[汇总表](comparison/results/summary.csv)还给出用队列平均准确率换算的 ITR 和被试间标准差。名义计时不另加视觉延迟、计算、纠错或初始校准时间，在线速率仍需实测。
 
-### 逐人差值
+![三套数据上的三导和九导准确率，以及封存模型相对 DSTCNet 的平均准确率差和配对 95% 区间](figures/dstcnet.svg)
 
-下表用封存模型减去 DSTCNet，按被试配对重采样 30,000 次。差值从未舍入的数值计算。四组中每位被试的准确率都提高了。同一人参与了三导和九导两次比较，参与者共 105 人。
+### 同一被试的差值
 
-| 条件 | 准确率差及 95% 区间（百分点） | 1.00 s ITR 差（bits/min） | 胜 / 平 / 负 |
+下表用封存模型减去 DSTCNet。差值从未舍入的计数计算，置信区间在每套数据内按被试配对重采样 30,000 次。一个人在同一导数下只贡献一个差值，重复使用的物理试次不单独作为统计样本。
+
+| 条件 | 准确率差及 95% 区间（百分点） | 总计 1.00 s 的 ITR 差（bits/min） | 胜 / 平 / 负 |
 |---|---:|---:|---:|
 | Wang · 3 导 | +21.54 [19.04, 24.08] | +77.98 | 35 / 0 / 0 |
 | Wang · 9 导 | +21.00 [18.24, 23.79] | +89.67 | 35 / 0 / 0 |
 | BETA · 3 导 | +20.60 [18.75, 22.54] | +70.42 | 70 / 0 / 0 |
 | BETA · 9 导 | +21.58 [19.27, 24.01] | +82.25 | 70 / 0 / 0 |
+| FBCCA-DW · 3 导 | +24.88 [20.31, 29.43] | +78.25 | 14 / 0 / 0 |
+| FBCCA-DW · 9 导 | +33.56 [29.18, 37.63] | +113.81 | 14 / 0 / 0 |
 
-这些区间可以用公开的匿名预测重算。初次训练分析使用不同的被试顺序和随机数生成器，[原区间](comparison/training_run_paired.csv)也随包保留。两次分析的平均差值一致。
+[配对统计及校正后的检验](comparison/results/paired.csv) · [逐人结果](comparison/results/participants.csv) · [对错交叉计数](comparison/results/paired_trials.csv) · [FBCCA-DW 精确符号翻转检验](comparison/results/fbdw_sign_flip.csv)
 
-[完整主表及两种 ITR 汇总](comparison/results/summary.csv) · [逐人明细](comparison/results/participants.csv) · [每人两种方法的对错计数](comparison/results/paired_trials.csv) · [分折结果](comparison/results/by_fold.csv)
+表中区间可由公开的随机重编号记录复算。重编号改变了抽样顺序，区间端点与[原始统计汇总](comparison/fbdw_training_paired.csv)略有差异，平均值、胜负数和精确检验一致。
 
-## DSTCNet 十一导参考组
+## FBCCA-DW 顺序测试
 
-这组只提供额外电极条件下的参考。我们采用作者在两份 eldBETA 脚本中列出的 11 个电极，在本项目的 Wang 和标准 BETA 上训练。原论文 40 目标主实验的 11 导位置尚未核实，未将此组纳入上面的同电极比较。
+**只用第 1、2 块校准，第 3、4 块测试。** 每人每个配置只测试 80 条，避免用较晚的记录校准较早的查询。这是主分析六种组合中的一种，不增加独立样本。
 
-| 数据集 | 准确率 | ITR · 0.50 s | ITR · 1.00 s | ITR · 1.05 s |
-|---|---:|---:|---:|---:|
-| Wang | 67.87% | 337.87 | 168.93 | 160.89 |
-| BETA | 57.42% | 263.63 | 131.82 | 125.54 |
+| 导数 | 封存模型准确率 | DSTCNet 准确率 | 差值（百分点） | 胜 / 平 / 负 | 封存模型 / DSTCNet 的 1.00 s ITR |
+|---|---:|---:|---:|---:|---:|
+| 3 | **56.79%** | 32.68% | +24.11 | 14 / 0 / 0 | 134.72 / 57.60 |
+| 9 | **69.46%** | 39.73% | +29.73 | 13 / 0 / 1 | 179.17 / 76.14 |
 
-[十一导参考表](comparison/results/reference_11.csv) · [电极位置与作者代码出处](comparison/README.md)
+[顺序测试主表](comparison/results/chronological.csv) · [逐人明细](comparison/results/chronological_participants.csv) · [配对区间](comparison/results/chronological_paired.csv)
 
-## 如何复现表格和图形
+<details>
+<summary>展开查看 14 人的顺序测试图</summary>
 
-从逐试次预测开始，使用 Python 3.10 或更高版本的标准库。无需 GPU、原始 EEG 或模型权重。下载压缩包的读者可直接在解压后的仓库根目录运行第三行。
+![同一行对应同一匿名被试。三导 14 人领先，九导 13 人领先、1 人落后](figures/fbdw_ordered.svg)
+
+</details>
+
+## 如何复算
+
+仅需 Python 3.10 或更高版本的标准库。下载并解压 [v1.2.0](https://github.com/yuw36719-png/SSVEP-40-Low-Calibration/releases/tag/v1.2.0) 后，在含 `reproduce.py` 的目录运行最后一行。也可以从 Git 获取指定版本。
 
 ```sh
-git clone --branch v1.1.0 --depth 1 https://github.com/yuw36719-png/SSVEP-40-Low-Calibration.git
+git clone --branch v1.2.0 --depth 1 https://github.com/yuw36719-png/SSVEP-40-Low-Calibration.git
 cd SSVEP-40-Low-Calibration
 python reproduce.py --check
 ```
 
-脚本校验输入文件、逐行核对试次身份，重建原有实验和本次对照。终端应显示以下两行，分别说明匹配数量和校验结果。
+复算器校验输入摘要和逐试次身份，再从预测重建统计表和图形。完整输出中应出现以下两行。
 
 ```text
-DSTCNet | 235,200 paired decisions | 117,600 11-channel reference decisions
+DSTCNet | 248,640 paired decisions | 124,320 11-channel reference decisions
 All tables and figures match.
 ```
 
 | 操作 | 在仓库根目录执行 |
 |---|---|
-| 只核对 DSTCNet 对照 | `python reproduce.py --comparison-only --check` |
-| 重新生成所有结果表和图形，覆盖对应输出 | `python reproduce.py --write` |
+| 只核对三个数据集的 DSTCNet 对照与顺序测试 | `python reproduce.py --comparison-only --check` |
+| 重建并覆盖结果表和图形 | `python reproduce.py --write` |
 | 运行测试 | `python -m unittest discover -s tests -v` |
 
-若系统使用 `python3` 命令，请相应替换 `python`。公开包复现到预测级，包含最终预测和统计代码。网络重训、预处理和分数融合所需的原始信号、权重及训练工程未随包发布。
+如系统使用 `python3`，请替换命令中的 `python`。这是**预测级复算**。无需 GPU、网络、原始 EEG 或模型权重。仓库提供训练设置，未提供从脑电重训所需的完整工程，也无法仅凭最终预测独立审计训练隔离。
 
-## 这次比较能说明什么？
+## 十一导仅供参考
 
-- 结果反映统一数据预算下两套方法的回顾性离线表现。DSTCNet 使用[作者网络](https://github.com/xlgitygity/DSTCNet/tree/1011b2e1c38793af862ffb7a69e56bad57e90aa4/DSTCNet)，按本项目的五折和两块校准规则重训。本文所列 DSTCNet 数字均来自本次实验，不能用来替代 [Xu 等人原论文](https://doi.org/10.1016/j.bspc.2026.111115)的报告值。
-- 两种方法在每折使用相同的来源被试，每折排除目标人所在的整折。封存模型有过历史开发、选导和集成，双方的调参成本和模型容量不同。剔除 Wang 早期参与选导的 7 人后，[余下 28 人](comparison/results/wang_excluding_fold0.csv)的三导、九导平均差为 20.06 和 20.04 个百分点。该分析仍使用历史队列。
-- 同一物理试次可以对应多个校准组合。区间按人计算，不把重复判决视为独立试次。三种名义 ITR 均没有另行计入视觉延迟、计算延迟、纠错和初始校准耗时。在线速率仍需实测。
+三套数据都运行了 DSTCNet 十一导。采用[作者 eldBETA 代码列出的电极](comparison/README.md)，原论文 40 目标主实验的十一导位置仍待核实。[参考组](comparison/results/reference_11.csv)不进入同电极配对统计。
 
-## 封存模型的一块、两块和三块校准
+| 数据集 | 准确率 | 纯解码 ITR | ITR（+0.50 s） | ITR（+0.55 s） |
+|---|---:|---:|---:|---:|
+| Wang | 67.87% | 337.87 | 168.93 | 160.89 |
+| BETA | 57.42% | 263.63 | 131.82 | 125.54 |
+| FBCCA-DW | 39.82% | 148.37 | 74.18 | 70.65 |
+| FBCCA-DW · 仅顺序测试 | 39.46% | 150.26 | 75.13 | 71.55 |
 
-下表保留 [v1.0.0](https://github.com/yuw36719-png/SSVEP-40-Low-Calibration/releases/tag/v1.0.0) 的校准量实验。DSTCNet 本次只跑两块校准。
+FBCCA-DW 十一导完整轮换共 6,720 次判决。[顺序测试的 1,120 次](comparison/results/chronological_11.csv)已包含在内。三套数据的十一导都只提供 DSTCNet 一种方法的结果。
 
-| 数据集 | 通道 | 1 块 · 40 条 | 2 块 · 80 条 | 3 块 · 120 条 |
+## 如何理解比较
+
+- Wang 和 BETA 有历史开发和分析记录。剔除 Wang 曾用于选导的 7 人后，[剩余 28 人](comparison/results/wang_excluding_fold0.csv)的三导、九导平均差分别为 20.06、20.04 个百分点。
+- 未在既有项目记录或 DSTCNet 公开材料中发现此前使用 FBCCA-DW 的证据。新队列共 14 人，来源训练使用另外 13 人。原始矩阵缺少电极名，行号按博睿康 64 导表推定。触发码、通道核验和个人 CNN 确定性重算见[实验说明](docs/fbdw.md)。
+- 两种方法共享数据预算和划分，集成规模、模型容量和调参历史不同。DSTCNet 数值来自本项目对[作者网络](https://github.com/xlgitygity/DSTCNet/tree/1011b2e1c38793af862ffb7a69e56bad57e90aa4/DSTCNet)的适配，原始成绩见 [Xu 等人的论文](https://doi.org/10.1016/j.bspc.2026.111115)。当前比较使用固定种子，无法据此判断跨随机种子的稳定性。
+
+## 封存模型的校准量对照
+
+仅 Wang 和 BETA 保留 [v1.0.0](https://github.com/yuw36719-png/SSVEP-40-Low-Calibration/releases/tag/v1.0.0) 的 1、2、3 块实验。FBCCA-DW 和全部 DSTCNet 对照只评测两块校准。
+
+| 数据集 | 导数 | 1 块 · 40 条 | 2 块 · 80 条 | 3 块 · 120 条 |
 |---|---:|---:|---:|---:|
 | Wang | 3 | 70.65% | **73.71%** | 74.82% |
 | Wang | 9 | 85.80% | **88.16%** | 88.95% |
 | BETA | 3 | 62.30% | **65.31%** | 66.58% |
 | BETA | 9 | 75.35% | **78.29%** | 79.29% |
 
-![封存模型在两套数据上的校准量与准确率](figures/calibration.svg)
+![封存模型在两套历史数据上的校准量与准确率](figures/calibration.svg)
 
 [原实验设计和 ITR 公式](docs/protocol.md) · [两块主表](results/two_blocks.csv) · [原逐人统计](results/participants.csv) · [12 组完整结果](results/summary.csv) · [每增加一块的变化](results/paired_changes.csv) · [两块 ITR 图](figures/two_blocks.svg)
 
 ## 数据来源与许可
 
-原始数据见[清华大学脑机接口研究组下载页](https://bci.med.tsinghua.edu.cn/download.html)，对应 [Wang Benchmark](https://doi.org/10.1109/TNSRE.2016.2627556) 和 [BETA](https://doi.org/10.3389/fnins.2020.00627)。请在引用时注明仓库版本、模型、数据集、校准量、电极、计时和汇总方式。
+原始数据可从[清华大学脑机接口研究组](https://bci.med.tsinghua.edu.cn/download.html)获取，分别见 [Wang Benchmark](https://doi.org/10.1109/TNSRE.2016.2627556)、[BETA](https://doi.org/10.3389/fnins.2020.00627) 和 [FBCCA-DW](https://doi.org/10.1088/1741-2552/ab914e)。引用时请注明版本、模型、数据集、校准量、电极、计时与汇总方式。
 
-[Apache-2.0](LICENSE) 仅适用于本仓库新写的 Python 复算、制图和测试代码。预测、报告及图表的使用范围见 [DATA.md](DATA.md)。本仓库未分发上游 DSTCNet 代码或权重。
+[Apache-2.0](LICENSE) 仅适用于本仓库新写的 Python 复算、制图和测试代码。预测、报告和图表的使用范围见 [DATA.md](DATA.md)。本仓库未分发上游网络实现、原始脑电或权重。

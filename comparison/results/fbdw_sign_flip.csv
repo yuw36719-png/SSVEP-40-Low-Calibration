@@ -1,0 +1,3 @@
+dataset,channels,people,assignments,exact_p,exact_holm
+fbdw,3,14,16384,0.0001220703125,0.000244140625
+fbdw,9,14,16384,0.0001220703125,0.000244140625

@@ -1,0 +1,2 @@
+dataset,channels,model,people,decisions,accuracy_pct,sd_accuracy_pct,mean_itr_500ms,sd_itr_500ms,itr_from_mean_acc_500ms,mean_itr_1000ms,sd_itr_1000ms,itr_from_mean_acc_1000ms,mean_itr_1050ms,sd_itr_1050ms,itr_from_mean_acc_1050ms
+fbdw,11,DSTCNet,14,1120,39.464286,17.675727,150.262174,93.975914,138.556996,75.131087,46.987957,69.278498,71.553416,44.750435,65.979522

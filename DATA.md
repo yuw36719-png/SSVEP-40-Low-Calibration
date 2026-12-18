@@ -2,14 +2,21 @@
 
 ## 授权范围
 
-仓库根目录的 [Apache License 2.0](LICENSE) 仅覆盖带有相应 SPDX 标记的 [复算脚本](reproduce.py)、[制图脚本](plots.py)、[共享统计函数](study.py)、[对照复算代码](comparison/replay.py)、[对照制图代码](comparison/figure.py)和[测试代码](tests/)。
+仓库根目录的 [Apache License 2.0](LICENSE) 仅覆盖带有相应 SPDX 标记的 [复算脚本](reproduce.py)、[制图脚本](plots.py)、[共享统计函数](study.py)、[对照复算代码](comparison/replay.py)、[FBCCA-DW 复算代码](comparison/fbdw.py)、[对照制图代码](comparison/figure.py)和[测试代码](tests/)。
 
 逐试次预测、逐人统计、汇总表、图形和说明文档作为本次研究的复核材料公开，不随代码授予 Apache-2.0 许可。公开包允许下载并在本地核对所报告的统计结果。本发布没有另行授予研究材料的再分发或商业使用许可。原始 EEG、数据集说明和上游模型权重均不在包中。原始数据的使用条件由各自发布者规定。
 
-引用结果时请注明本仓库版本及对应数据来源。两个原始数据集可从[清华大学脑机接口研究组](https://bci.med.tsinghua.edu.cn/download.html)获取。
+引用结果时请注明本仓库版本及对应数据来源。三个原始数据集可从[清华大学脑机接口研究组](https://bci.med.tsinghua.edu.cn/download.html)获取。
 
 - Wang et al. [A Benchmark Dataset for SSVEP-Based Brain–Computer Interfaces](https://doi.org/10.1109/TNSRE.2016.2627556)
 - Liu et al. [BETA: A Large Benchmark Database Toward SSVEP-BCI Application](https://doi.org/10.3389/fnins.2020.00627)
+- Chen et al. [A novel training-free recognition method for SSVEP-based BCIs using dynamic window strategy](https://doi.org/10.1088/1741-2552/ab914e)
+
+## v1.2.0 增加的 FBCCA-DW 数据
+
+[三导和九导预测](comparison/fbdw.csv.gz)为 gzip 压缩 CSV，13,440 行配对判决。前六列与下表的试次键相同，`dataset` 为 `fbdw`，`participant` 为随机代号 D001 至 D014，两个预测列分别为 `ours`、`dstcnet`。[十一导预测](comparison/fbdw_11.csv.gz)沿用单模型七列结构，6,720 条，仅含 DSTCNet。三种导数共用相同被试代号。每人 4 块，所有两块组合升序排列，再按剩余块和目标号排列。顺序测试只读 `1+2` 的行。
+
+本队列逐人留一。汇总表中的 `fold` 是公开代号的数字部分减 1，保留留一关系，未公开原始折号。原始被试编号、映射、逐人种子、训练日志、脑电和权重均不随包发布。重编号降低关联风险，无法排除与其他公开资料交叉识别的可能。请勿尝试识别参与者。研究材料与新增代码的使用范围沿用本页约定。
 
 ## v1.1.0 增加的 DSTCNet 对照
 
