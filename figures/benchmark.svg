@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="592" viewBox="0 0 1200 592" font-family="DejaVu Sans, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="32" y="45" fill="#102d45" font-size="31" font-weight="700" text-anchor="start">Wang   /   Five-window training</text>
+<text x="32" y="80" fill="#47627a" font-size="19" font-weight="400" text-anchor="start">Participant mean accuracy (%)     •     40 targets     •     0.50 s per decision</text>
+<text x="175" y="124" fill="#47627a" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<text x="275" y="124" fill="#47627a" font-size="16" font-weight="400" text-anchor="middle">20</text>
+<text x="375" y="124" fill="#47627a" font-size="16" font-weight="400" text-anchor="middle">40</text>
+<text x="475" y="124" fill="#47627a" font-size="16" font-weight="400" text-anchor="middle">60</text>
+<text x="575" y="124" fill="#47627a" font-size="16" font-weight="400" text-anchor="middle">80</text>
+<text x="675" y="124" fill="#47627a" font-size="16" font-weight="400" text-anchor="middle">100</text>
+<text x="795" y="124" fill="#47627a" font-size="17" font-weight="700" text-anchor="middle">Original</text>
+<text x="911" y="124" fill="#2855b0" font-size="17" font-weight="700" text-anchor="middle">Tuned</text>
+<text x="1027" y="124" fill="#007569" font-size="17" font-weight="700" text-anchor="middle">Ours (15)</text>
+<text x="1143" y="124" fill="#a1520a" font-size="17" font-weight="700" text-anchor="middle">Matched</text>
+<rect x="25" y="140" width="1150" height="35" rx="5" fill="#edf3f8"/>
+<text x="40" y="164" fill="#102d45" font-size="18" font-weight="700" text-anchor="start">First window   /   80 decisions per person</text>
+<path d="M175.00 181 L175.00 322" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M275.00 181 L275.00 322" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M375.00 181 L375.00 322" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M475.00 181 L475.00 322" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M575.00 181 L575.00 322" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M675.00 181 L675.00 322" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<text x="42" y="210" fill="#102d45" font-size="18" font-weight="400" text-anchor="start">3 ch</text>
+<text x="795" y="210" fill="#47627a" font-size="19" font-weight="700" text-anchor="middle">25.36</text>
+<path d="M175.00 192 L301.79 192" fill="none" stroke="#47627a" stroke-width="4"/>
+<circle cx="301.79" cy="192" r="6" fill="#47627a"/>
+<text x="911" y="210" fill="#2855b0" font-size="19" font-weight="700" text-anchor="middle">30.39</text>
+<path d="M175.00 200 L326.96 200" fill="none" stroke="#2855b0" stroke-width="4"/>
+<circle cx="326.96" cy="200" r="6" fill="#2855b0"/>
+<text x="1027" y="210" fill="#007569" font-size="19" font-weight="700" text-anchor="middle">19.61</text>
+<path d="M175.00 208 L273.04 208" fill="none" stroke="#007569" stroke-width="4"/>
+<circle cx="273.04" cy="208" r="6" fill="#007569"/>
+<text x="1143" y="210" fill="#a1520a" font-size="19" font-weight="700" text-anchor="middle">73.43</text>
+<path d="M175.00 216 L542.14 216" fill="none" stroke="#a1520a" stroke-width="4"/>
+<circle cx="542.14" cy="216" r="6" fill="#a1520a"/>
+<text x="42" y="258" fill="#102d45" font-size="18" font-weight="400" text-anchor="start">9 ch</text>
+<text x="795" y="258" fill="#47627a" font-size="19" font-weight="700" text-anchor="middle">34.75</text>
+<path d="M175.00 240 L348.75 240" fill="none" stroke="#47627a" stroke-width="4"/>
+<circle cx="348.75" cy="240" r="6" fill="#47627a"/>
+<text x="911" y="258" fill="#2855b0" font-size="19" font-weight="700" text-anchor="middle">44.50</text>
+<path d="M175.00 248 L397.50 248" fill="none" stroke="#2855b0" stroke-width="4"/>
+<circle cx="397.50" cy="248" r="6" fill="#2855b0"/>
+<text x="1027" y="258" fill="#007569" font-size="19" font-weight="700" text-anchor="middle">28.46</text>
+<path d="M175.00 256 L317.32 256" fill="none" stroke="#007569" stroke-width="4"/>
+<circle cx="317.32" cy="256" r="6" fill="#007569"/>
+<text x="1143" y="258" fill="#a1520a" font-size="19" font-weight="700" text-anchor="middle">87.89</text>
+<path d="M175.00 264 L614.46 264" fill="none" stroke="#a1520a" stroke-width="4"/>
+<circle cx="614.46" cy="264" r="6" fill="#a1520a"/>
+<text x="42" y="306" fill="#102d45" font-size="18" font-weight="400" text-anchor="start">11 ch ref.</text>
+<text x="795" y="306" fill="#47627a" font-size="19" font-weight="700" text-anchor="middle">34.57</text>
+<path d="M175.00 288 L347.86 288" fill="none" stroke="#47627a" stroke-width="4"/>
+<circle cx="347.86" cy="288" r="6" fill="#47627a"/>
+<text x="911" y="306" fill="#2855b0" font-size="19" font-weight="700" text-anchor="middle">45.46</text>
+<path d="M175.00 296 L402.32 296" fill="none" stroke="#2855b0" stroke-width="4"/>
+<circle cx="402.32" cy="296" r="6" fill="#2855b0"/>
+<text x="1027" y="306" fill="#007569" font-size="19" font-weight="700" text-anchor="middle">—</text>
+<text x="1143" y="306" fill="#a1520a" font-size="19" font-weight="700" text-anchor="middle">—</text>
+<rect x="25" y="332" width="1150" height="35" rx="5" fill="#edf3f8"/>
+<text x="40" y="356" fill="#102d45" font-size="18" font-weight="700" text-anchor="start">All five offsets   /   400 decisions per person</text>
+<path d="M175.00 373 L175.00 514" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M275.00 373 L275.00 514" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M375.00 373 L375.00 514" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M475.00 373 L475.00 514" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M575.00 373 L575.00 514" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<path d="M675.00 373 L675.00 514" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<text x="42" y="402" fill="#102d45" font-size="18" font-weight="400" text-anchor="start">3 ch</text>
+<text x="795" y="402" fill="#47627a" font-size="19" font-weight="700" text-anchor="middle">28.97</text>
+<path d="M175.00 384 L319.86 384" fill="none" stroke="#47627a" stroke-width="4"/>
+<circle cx="319.86" cy="384" r="6" fill="#47627a"/>
+<text x="911" y="402" fill="#2855b0" font-size="19" font-weight="700" text-anchor="middle">35.06</text>
+<path d="M175.00 392 L350.32 392" fill="none" stroke="#2855b0" stroke-width="4"/>
+<circle cx="350.32" cy="392" r="6" fill="#2855b0"/>
+<text x="1027" y="402" fill="#007569" font-size="19" font-weight="700" text-anchor="middle">21.19</text>
+<path d="M175.00 400 L280.93 400" fill="none" stroke="#007569" stroke-width="4"/>
+<circle cx="280.93" cy="400" r="6" fill="#007569"/>
+<text x="1143" y="402" fill="#a1520a" font-size="19" font-weight="700" text-anchor="middle">74.36</text>
+<path d="M175.00 408 L546.79 408" fill="none" stroke="#a1520a" stroke-width="4"/>
+<circle cx="546.79" cy="408" r="6" fill="#a1520a"/>
+<text x="42" y="450" fill="#102d45" font-size="18" font-weight="400" text-anchor="start">9 ch</text>
+<text x="795" y="450" fill="#47627a" font-size="19" font-weight="700" text-anchor="middle">38.37</text>
+<path d="M175.00 432 L366.86 432" fill="none" stroke="#47627a" stroke-width="4"/>
+<circle cx="366.86" cy="432" r="6" fill="#47627a"/>
+<text x="911" y="450" fill="#2855b0" font-size="19" font-weight="700" text-anchor="middle">47.16</text>
+<path d="M175.00 440 L410.82 440" fill="none" stroke="#2855b0" stroke-width="4"/>
+<circle cx="410.82" cy="440" r="6" fill="#2855b0"/>
+<text x="1027" y="450" fill="#007569" font-size="19" font-weight="700" text-anchor="middle">27.65</text>
+<path d="M175.00 448 L313.25 448" fill="none" stroke="#007569" stroke-width="4"/>
+<circle cx="313.25" cy="448" r="6" fill="#007569"/>
+<text x="1143" y="450" fill="#a1520a" font-size="19" font-weight="700" text-anchor="middle">87.01</text>
+<path d="M175.00 456 L610.07 456" fill="none" stroke="#a1520a" stroke-width="4"/>
+<circle cx="610.07" cy="456" r="6" fill="#a1520a"/>
+<text x="42" y="498" fill="#102d45" font-size="18" font-weight="400" text-anchor="start">11 ch ref.</text>
+<text x="795" y="498" fill="#47627a" font-size="19" font-weight="700" text-anchor="middle">38.01</text>
+<path d="M175.00 480 L365.07 480" fill="none" stroke="#47627a" stroke-width="4"/>
+<circle cx="365.07" cy="480" r="6" fill="#47627a"/>
+<text x="911" y="498" fill="#2855b0" font-size="19" font-weight="700" text-anchor="middle">49.06</text>
+<path d="M175.00 488 L420.32 488" fill="none" stroke="#2855b0" stroke-width="4"/>
+<circle cx="420.32" cy="488" r="6" fill="#2855b0"/>
+<text x="1027" y="498" fill="#007569" font-size="19" font-weight="700" text-anchor="middle">—</text>
+<text x="1143" y="498" fill="#a1520a" font-size="19" font-weight="700" text-anchor="middle">—</text>
+<path d="M32.00 532 L1168.00 532" fill="none" stroke="#dbe5ee" stroke-width="1"/>
+<text x="32" y="567" fill="#47627a" font-size="17" font-weight="400" text-anchor="start">Original and tuned refer to DSTCNet. Matched uses 3 same-offset supports. No voting across test windows.</text>
+</svg>
